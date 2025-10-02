@@ -1,0 +1,1270 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Direitos Humanos - Resumo e Quiz</title>
+    <style>
+        :root {
+            --primary-color: #1a4b8c;
+            --secondary-color: #e63946;
+            --accent-color: #457b9d;
+            --light-color: #f1faee;
+            --dark-color: #1d3557;
+            --success-color: #2a9d8f;
+            --warning-color: #e9c46a;
+            --danger-color: #e76f51;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .summary-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .summary-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-color);
+        }
+        
+        .summary-section h3 {
+            color: var(--accent-color);
+            margin: 1.5rem 0 1rem;
+        }
+        
+        .timeline {
+            position: relative;
+            margin: 2rem 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: var(--accent-color);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 50px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 12px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px var(--accent-color);
+        }
+        
+        .timeline-item h4 {
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .dimensions-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+        
+        .dimensions-table th, .dimensions-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .dimensions-table th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .dimensions-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .quiz-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .quiz-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-color);
+        }
+        
+        .question-container {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background-color: #fafafa;
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .option:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .option input {
+            margin-right: 10px;
+        }
+        
+        .feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .correct {
+            background-color: rgba(42, 157, 143, 0.1);
+            border-left: 4px solid var(--success-color);
+        }
+        
+        .incorrect {
+            background-color: rgba(231, 111, 81, 0.1);
+            border-left: 4px solid var(--danger-color);
+        }
+        
+        .result-section {
+            text-align: center;
+            padding: 2rem;
+            display: none;
+        }
+        
+        .result-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin: 1rem 0;
+        }
+        
+        .finish-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 2rem;
+        }
+        
+        .finish-btn:hover {
+            background-color: var(--dark-color);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .summary-section, .quiz-section {
+                padding: 1.5rem;
+            }
+            
+            .dimensions-table {
+                font-size: 0.9rem;
+            }
+            
+            .dimensions-table th, .dimensions-table td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Direitos Humanos</h1>
+            <p>Resumo Completo e Quiz de Conhecimento</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="summary-section">
+            <h2>Resumo dos Conteúdos</h2>
+            
+            <h3>Evolução Histórica dos Direitos Humanos</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>Período Axial (800 a.C. - 200 a.C.)</h4>
+                    <p>Nascimento espiritual do ser humano, substituição do saber mitológico pelo saber lógico da razão, surgimento do indivíduo dotado de liberdade e razão.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Reforma Religiosa (Século XVI)</h4>
+                    <p>Ruptura com a ligação tradicional entre direitos humanos e prerrogativas estamentais, reivindicação do direito à liberdade religiosa.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Iluminismo (Séculos XVII e XVIII)</h4>
+                    <p>Ideias sobre dignidade humana (Locke, Kant), direitos naturais inalienáveis, limitação do poder do Estado.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Ascensão do Estado Liberal</h4>
+                    <p>Transição do Estado absoluto para o Estado liberal, limitação do poder político, proteção dos direitos individuais, Declaração de Independência dos EUA (1776) e Declaração dos Direitos do Homem e do Cidadão (1789).</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Do Estado Liberal ao Estado Social</h4>
+                    <p>Transição da ênfase em direitos civis e políticos para a inclusão de direitos sociais, econômicos e culturais, exigindo participação mais ativa do Estado.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Pós-Segunda Guerra Mundial</h4>
+                    <p>Internacionalização dos direitos humanos, criação da ONU (1945), Declaração Universal dos Direitos Humanos (1948), Tribunal de Nuremberg.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Declaração de Viena (1993)</h4>
+                    <p>Reafirmação da universalidade, indivisibilidade e interdependência dos direitos humanos, conciliando princípios universais com realidades locais.</p>
+                </div>
+            </div>
+            
+            <h3>Fundamentação dos Direitos Humanos</h3>
+            <p>Segundo Fábio Konder Comparato, a dignidade humana é o fundamento dos direitos humanos. Características da dignidade humana:</p>
+            <ul>
+                <li><strong>Liberdade:</strong> Capacidade de agir e fazer escolhas éticas</li>
+                <li><strong>Autoconsciência:</strong> Consciência da própria individualidade e finitude</li>
+                <li><strong>Sociabilidade:</strong> Desenvolvimento pleno ocorre na convivência social</li>
+                <li><strong>Historicidade:</strong> Natureza humana em constante transformação</li>
+                <li><strong>Unicidade Existencial:</strong> Cada ser humano é único e insubstituível</li>
+            </ul>
+            
+            <h3>Dimensões dos Direitos Humanos</h3>
+            <table class="dimensions-table">
+                <thead>
+                    <tr>
+                        <th>Dimensão</th>
+                        <th>Direitos</th>
+                        <th>Lema</th>
+                        <th>Marco Histórico</th>
+                        <th>Exemplo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1ª Dimensão</td>
+                        <td>Direitos civis e políticos</td>
+                        <td>Liberdade</td>
+                        <td>Revoluções Americana e Francesa</td>
+                        <td>Direito à liberdade de expressão</td>
+                    </tr>
+                    <tr>
+                        <td>2ª Dimensão</td>
+                        <td>Direitos sociais, econômicos e culturais</td>
+                        <td>Igualdade</td>
+                        <td>Revoluções Mexicana e Russa</td>
+                        <td>Direito à saúde</td>
+                    </tr>
+                    <tr>
+                        <td>3ª Dimensão</td>
+                        <td>Direitos difusos e coletivos</td>
+                        <td>Fraternidade</td>
+                        <td>Pós-2ª Guerra Mundial</td>
+                        <td>Direito ao meio ambiente</td>
+                    </tr>
+                    <tr>
+                        <td>4ª Dimensão</td>
+                        <td>Tutela da democracia, informação e pluralismo</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>5ª Dimensão</td>
+                        <td>Direito à Paz</td>
+                        <td>-</td>
+                        <td>11 de Setembro</td>
+                        <td>-</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Proteção Internacional dos Direitos Humanos</h3>
+            <p><strong>Sistemas de Proteção:</strong></p>
+            <ul>
+                <li>Sistema Global (ONU)</li>
+                <li>Sistemas Regionais (Europeu, Americano, Africano)</li>
+            </ul>
+            
+            <p><strong>Vertentes de Proteção Internacional:</strong></p>
+            <ol>
+                <li><strong>Direitos Humanos:</strong> Proteção à dignidade da pessoa humana</li>
+                <li><strong>Direito Humanitário:</strong> Proteção em conflitos armados</li>
+                <li><strong>Direito dos Refugiados:</strong> Proteção contra violações a direitos civis</li>
+            </ol>
+            
+            <p><strong>Mecanismos de Implementação:</strong></p>
+            <ul>
+                <li>Mecanismos Convencionais (previstos em tratados)</li>
+                <li>Mecanismos Não Convencionais (não previstos em tratados)</li>
+            </ul>
+        </section>
+        
+        <section class="quiz-section">
+            <h2>Quiz de Direitos Humanos</h2>
+            <p>Responda as 60 questões abaixo para testar seus conhecimentos sobre Direitos Humanos.</p>
+            
+            <div id="quiz-container">
+                <!-- As questões serão inseridas aqui via JavaScript -->
+            </div>
+            
+            <div class="result-section" id="result-section">
+                <h2>Resultado do Quiz</h2>
+                <p>Sua pontuação:</p>
+                <div class="score" id="score">0%</div>
+                <p id="result-message"></p>
+            </div>
+            
+            <button class="finish-btn" id="finish-btn">Finalizar Quiz</button>
+        </section>
+    </div>
+
+    <script>
+        // Array com as 60 questões
+        const questions = [
+            {
+                question: "Segundo Karl Jaspers, em que período ocorreu o 'nascimento espiritual do ser humano'?",
+                options: [
+                    "Período Axial (800 a.C. - 200 a.C.)",
+                    "Idade Média",
+                    "Iluminismo",
+                    "Reforma Religiosa"
+                ],
+                correct: 0,
+                comment: "O Período Axial, segundo Karl Jaspers, foi marcado pelo nascimento espiritual do ser humano, com surgimento de consciência crítica e racional."
+            },
+            {
+                question: "Qual evento histórico representou uma ruptura com a ligação tradicional entre direitos humanos e prerrogativas estamentais?",
+                options: [
+                    "Reforma Religiosa",
+                    "Revolução Francesa",
+                    "Iluminismo",
+                    "Revolução Industrial"
+                ],
+                correct: 0,
+                comment: "A Reforma Religiosa, no século XVI, representou essa ruptura, com a reivindicação do direito à liberdade religiosa."
+            },
+            {
+                question: "Qual pensador iluminista defendia que o homem não pode ser usado como meio para fins específicos?",
+                options: [
+                    "Immanuel Kant",
+                    "John Locke",
+                    "Jean-Jacques Rousseau",
+                    "Montesquieu"
+                ],
+                correct: 0,
+                comment: "Kant defendia a dignidade humana como valor intrínseco, argumentando que o homem não pode ser usado como meio para fins específicos."
+            },
+            {
+                question: "Qual documento marcou a passagem das afirmações filosóficas sobre direitos humanos para um sistema de direitos positivos?",
+                options: [
+                    "Declaração dos Direitos do Homem e do Cidadão (1789)",
+                    "Carta Magna (1215)",
+                    "Constituição Americana (1787)",
+                    "Declaração Universal dos Direitos Humanos (1948)"
+                ],
+                correct: 0,
+                comment: "A Declaração dos Direitos do Homem e do Cidadão (1789) consagrou os direitos humanos em texto escrito, marcando essa passagem."
+            },
+            {
+                question: "O que marcou a transição do Estado Liberal para o Estado Social?",
+                options: [
+                    "Inclusão de direitos sociais, econômicos e culturais",
+                    "Limitação do poder político",
+                    "Ênfase nos direitos civis e políticos",
+                    "Separação entre Estado e Igreja"
+                ],
+                correct: 0,
+                comment: "A transição do Estado Liberal para o Estado Social marcou a passagem da ênfase em direitos civis e políticos para a inclusão de direitos sociais, econômicos e culturais."
+            },
+            {
+                question: "Qual tribunal consolidou a ideia de que a soberania nacional não é absoluta após a Segunda Guerra Mundial?",
+                options: [
+                    "Tribunal de Nuremberg",
+                    "Tribunal Penal Internacional",
+                    "Corte Internacional de Justiça",
+                    "Tribunal Europeu dos Direitos Humanos"
+                ],
+                correct: 0,
+                comment: "O Tribunal de Nuremberg, criado para julgar crimes de guerra, consolidou a ideia de que a soberania nacional não é absoluta."
+            },
+            {
+                question: "Qual documento estabeleceu um padrão de conduta para os Estados em relação aos direitos humanos no pós-guerra?",
+                options: [
+                    "Declaração Universal dos Direitos Humanos (1948)",
+                    "Carta das Nações Unidas (1945)",
+                    "Pacto Internacional de Direitos Civis e Políticos (1966)",
+                    "Declaração de Viena (1993)"
+                ],
+                correct: 0,
+                comment: "A Declaração Universal dos Direitos Humanos (1948), apesar de não ter força de lei, estabeleceu um padrão de conduta para os Estados."
+            },
+            {
+                question: "O que a Declaração de Viena (1993) reafirmou sobre os direitos humanos?",
+                options: [
+                    "Sua universalidade, indivisibilidade e interdependência",
+                    "Sua aplicação apenas nos países ocidentais",
+                    "Sua subordinação à soberania estatal",
+                    "Sua natureza exclusivamente individual"
+                ],
+                correct: 0,
+                comment: "A Declaração de Viena reafirmou a universalidade, indivisibilidade e interdependência dos direitos humanos."
+            },
+            {
+                question: "Segundo Fábio Konder Comparato, qual é o verdadeiro fundamento dos direitos humanos?",
+                options: [
+                    "Dignidade humana",
+                    "Vontade divina",
+                    "Contrato social",
+                    "Ordem jurídica positiva"
+                ],
+                correct: 0,
+                comment: "Para Comparato, a dignidade humana é o verdadeiro fundamento dos direitos humanos."
+            },
+            {
+                question: "Qual corrente jurídica defende que o fundamento do Direito reside na forma como as leis são criadas e aplicadas?",
+                options: [
+                    "Positivismo jurídico",
+                    "Jusnaturalismo",
+                    "Realismo jurídico",
+                    "Sociologia jurídica"
+                ],
+                correct: 0,
+                comment: "O positivismo jurídico defende que o fundamento do Direito reside na forma como as leis são criadas e aplicadas, sem recorrer a valores morais externos."
+            },
+            {
+                question: "Qual das seguintes NÃO é uma característica da dignidade humana segundo Comparato?",
+                options: [
+                    "Infalibilidade",
+                    "Liberdade",
+                    "Autoconsciência",
+                    "Sociabilidade"
+                ],
+                correct: 0,
+                comment: "As cinco características da dignidade humana segundo Comparato são: liberdade, autoconsciência, sociabilidade, historicidade e unicidade existencial."
+            },
+            {
+                question: "Qual tradição influenciou a visão ocidental sobre a dignidade humana destacando a singularidade do homem como criação de um Deus único?",
+                options: [
+                    "Tradição Judaica",
+                    "Tradição Grega",
+                    "Tradição Romana",
+                    "Tradição Oriental"
+                ],
+                correct: 0,
+                comment: "A tradição judaica destaca a singularidade do homem como criação de um Deus único e transcendente."
+            },
+            {
+                question: "Qual tradição enfatiza a capacidade humana de razão, inventividade e domínio sobre a natureza?",
+                options: [
+                    "Tradição Grega",
+                    "Tradição Judaica",
+                    "Tradição Cristã",
+                    "Tradição Islâmica"
+                ],
+                correct: 0,
+                comment: "A tradição grega enfatiza a capacidade humana de razão, inventividade e domínio sobre a natureza."
+            },
+            {
+                question: "Qual característica da dignidade humana se refere à capacidade de agir e fazer escolhas éticas?",
+                options: [
+                    "Liberdade",
+                    "Autoconsciência",
+                    "Sociabilidade",
+                    "Historicidade"
+                ],
+                correct: 0,
+                comment: "A liberdade é a capacidade de agir e fazer escolhas éticas sem ser guiado apenas por instintos."
+            },
+            {
+                question: "Qual característica da dignidade humana se refere à consciência da própria individualidade e finitude?",
+                options: [
+                    "Autoconsciência",
+                    "Liberdade",
+                    "Sociabilidade",
+                    "Unicidade existencial"
+                ],
+                correct: 0,
+                comment: "A autoconsciência é a consciência da própria individualidade, da finitude da existência e da condição de ser mortal."
+            },
+            {
+                question: "Segundo Comparato, os direitos humanos devem ser:",
+                options: [
+                    "Universais",
+                    "Relativos a cada cultura",
+                    "Limitados pela soberania estatal",
+                    "Concedidos pelo Estado"
+                ],
+                correct: 0,
+                comment: "Para Comparato, a dignidade humana exige que os direitos humanos sejam universais, independentemente de particularidades individuais ou sociais."
+            },
+            {
+                question: "Qual dimensão dos direitos humanos está associada ao lema 'Liberdade'?",
+                options: [
+                    "1ª Dimensão",
+                    "2ª Dimensão",
+                    "3ª Dimensão",
+                    "4ª Dimensão"
+                ],
+                correct: 0,
+                comment: "A 1ª Dimensão (direitos civis e políticos) está associada ao lema 'Liberdade' da Revolução Francesa."
+            },
+            {
+                question: "Qual dimensão dos direitos humanos está associada ao lema 'Igualdade'?",
+                options: [
+                    "2ª Dimensão",
+                    "1ª Dimensão",
+                    "3ª Dimensão",
+                    "5ª Dimensão"
+                ],
+                correct: 0,
+                comment: "A 2ª Dimensão (direitos sociais, econômicos e culturais) está associada ao lema 'Igualdade' da Revolução Francesa."
+            },
+            {
+                question: "Qual dimensão dos direitos humanos está associada ao lema 'Fraternidade'?",
+                options: [
+                    "3ª Dimensão",
+                    "1ª Dimensão",
+                    "2ª Dimensão",
+                    "4ª Dimensão"
+                ],
+                correct: 0,
+                comment: "A 3ª Dimensão (direitos difusos e coletivos) está associada ao lema 'Fraternidade' da Revolução Francesa."
+            },
+            {
+                question: "Qual é o marco histórico da 1ª Dimensão dos direitos humanos?",
+                options: [
+                    "Revoluções Americana e Francesa",
+                    "Revolução Industrial",
+                    "Pós-2ª Guerra Mundial",
+                    "Queda do Muro de Berlim"
+                ],
+                correct: 0,
+                comment: "O marco histórico da 1ª Dimensão (direitos civis e políticos) são as Revoluções Americana e Francesa."
+            },
+            {
+                question: "Qual é o marco histórico da 2ª Dimensão dos direitos humanos?",
+                options: [
+                    "Revoluções Mexicana e Russa",
+                    "Revolução Francesa",
+                    "Independência dos EUA",
+                    "Reforma Protestante"
+                ],
+                correct: 0,
+                comment: "O marco histórico da 2ª Dimensão (direitos sociais, econômicos e culturais) são as Revoluções Mexicana e Russa."
+            },
+            {
+                question: "Qual é o marco histórico da 3ª Dimensão dos direitos humanos?",
+                options: [
+                    "Pós-2ª Guerra Mundial",
+                    "Revolução Industrial",
+                    "Iluminismo",
+                    "Guerra Fria"
+                ],
+                correct: 0,
+                comment: "O marco histórico da 3ª Dimensão (direitos difusos e coletivos) é o pós-2ª Guerra Mundial."
+            },
+            {
+                question: "Qual é um exemplo de direito da 1ª Dimensão?",
+                options: [
+                    "Direito à liberdade de expressão",
+                    "Direito à saúde",
+                    "Direito ao meio ambiente",
+                    "Direito à paz"
+                ],
+                correct: 0,
+                comment: "O direito à liberdade de expressão é um exemplo de direito da 1ª Dimensão (direitos civis e políticos)."
+            },
+            {
+                question: "Qual é um exemplo de direito da 2ª Dimensão?",
+                options: [
+                    "Direito à saúde",
+                    "Direito à liberdade de expressão",
+                    "Direito ao meio ambiente",
+                    "Direito à informação"
+                ],
+                correct: 0,
+                comment: "O direito à saúde é um exemplo de direito da 2ª Dimensão (direitos sociais, econômicos e culturais)."
+            },
+            {
+                question: "Qual é um exemplo de direito da 3ª Dimensão?",
+                options: [
+                    "Direito ao meio ambiente",
+                    "Direito à liberdade de expressão",
+                    "Direito à saúde",
+                    "Direito de propriedade"
+                ],
+                correct: 0,
+                comment: "O direito ao meio ambiente é um exemplo de direito da 3ª Dimensão (direitos difusos e coletivos)."
+            },
+            {
+                question: "Qual documento é considerado o marco jurídico da 1ª Dimensão?",
+                options: [
+                    "Declaração Francesa dos Direitos do Homem e do Cidadão (1789)",
+                    "Constituição Mexicana de 1917",
+                    "Declaração Universal dos Direitos Humanos (1948)",
+                    "Carta das Nações Unidas (1945)"
+                ],
+                correct: 0,
+                comment: "A Declaração Francesa dos Direitos do Homem e do Cidadão (1789) é um marco jurídico da 1ª Dimensão."
+            },
+            {
+                question: "Qual documento é considerado o marco jurídico da 2ª Dimensão?",
+                options: [
+                    "Constituição de Weimar (1919)",
+                    "Declaração de Independência dos EUA (1776)",
+                    "Carta Magna (1215)",
+                    "Declaração Universal dos Direitos Humanos (1948)"
+                ],
+                correct: 0,
+                comment: "A Constituição de Weimar (1919) é um marco jurídico da 2ª Dimensão."
+            },
+            {
+                question: "Qual documento é considerado o marco jurídico da 3ª Dimensão?",
+                options: [
+                    "Declaração Universal dos Direitos Humanos (1948)",
+                    "Constituição Americana (1787)",
+                    "Pacto Internacional de Direitos Civis e Políticos (1966)",
+                    "Declaração de Viena (1993)"
+                ],
+                correct: 0,
+                comment: "A Declaração Universal dos Direitos Humanos (1948) é um marco jurídico da 3ª Dimensão."
+            },
+            {
+                question: "Qual pensador é associado ao marco teórico da 1ª Dimensão?",
+                options: [
+                    "John Locke",
+                    "Karl Marx",
+                    "Papa Leão XIII",
+                    "Hans Kelsen"
+                ],
+                correct: 0,
+                comment: "John Locke, com seu 'Segundo Tratado sobre o Governo', é associado ao marco teórico da 1ª Dimensão."
+            },
+            {
+                question: "Qual documento é associado ao marco teórico da 2ª Dimensão?",
+                options: [
+                    "Encíclica Rerum Novarum",
+                    "O Contrato Social",
+                    "Crítica da Razão Pura",
+                    "Leviatã"
+                ],
+                correct: 0,
+                comment: "A Encíclica Rerum Novarum, do Papa Leão XIII, é associada ao marco teórico da 2ª Dimensão."
+            },
+            {
+                question: "Qual é o principal sistema global de proteção dos direitos humanos?",
+                options: [
+                    "Sistema da ONU",
+                    "Sistema Europeu",
+                    "Sistema Americano",
+                    "Sistema Africano"
+                ],
+                correct: 0,
+                comment: "O Sistema da ONU é o principal sistema global de proteção dos direitos humanos."
+            },
+            {
+                question: "Qual organização é considerada o 'embrião' da ONU?",
+                options: [
+                    "Liga das Nações",
+                    "Cruz Vermelha",
+                    "Organização Internacional do Trabalho",
+                    "União Europeia"
+                ],
+                correct: 0,
+                comment: "A Liga das Nações é considerada o 'embrião' da atual Organização das Nações Unidas (ONU)."
+            },
+            {
+                question: "Qual organização estabelece normas internacionais para condições de trabalho dignas?",
+                options: [
+                    "Organização Internacional do Trabalho (OIT)",
+                    "Cruz Vermelha",
+                    "Tribunal Penal Internacional",
+                    "UNESCO"
+                ],
+                correct: 0,
+                comment: "A Organização Internacional do Trabalho (OIT) tem como objetivo estabelecer normas internacionais voltadas para garantir condições de trabalho dignas e seguras."
+            },
+            {
+                question: "O que representa a internacionalização dos direitos humanos?",
+                options: [
+                    "Expansão dos direitos fundamentais para além das fronteiras nacionais",
+                    "Subordinação dos direitos humanos à soberania estatal",
+                    "Criação de direitos específicos para cada cultura",
+                    "Eliminação da necessidade de proteção nacional"
+                ],
+                correct: 0,
+                comment: "A internacionalização dos direitos humanos representa a expansão dos direitos fundamentais da pessoa humana para além das fronteiras nacionais."
+            },
+            {
+                question: "Quais são as três vertentes de proteção internacional?",
+                options: [
+                    "Direitos Humanos, Direito Humanitário e Direito dos Refugiados",
+                    "Direitos Civis, Direitos Políticos e Direitos Sociais",
+                    "Sistema Global, Sistema Regional e Sistema Nacional",
+                    "Prevenção, Proteção e Reparação"
+                ],
+                correct: 0,
+                comment: "As três vertentes de proteção internacional são: Direitos Humanos, Direito Humanitário e Direito dos Refugiados."
+            },
+            {
+                question: "Qual vertente de proteção se concentra na dignidade da pessoa humana?",
+                options: [
+                    "Direitos Humanos",
+                    "Direito Humanitário",
+                    "Direito dos Refugiados",
+                    "Direito Internacional Público"
+                ],
+                correct: 0,
+                comment: "A vertente dos Direitos Humanos tem como conceito a proteção internacional à dignidade da pessoa humana."
+            },
+            {
+                question: "Qual vertente de proteção se concentra em conflitos armados?",
+                options: [
+                    "Direito Humanitário",
+                    "Direitos Humanos",
+                    "Direito dos Refugiados",
+                    "Direito Penal Internacional"
+                ],
+                correct: 0,
+                comment: "O Direito Humanitário tem como conceito a garantia de paz e segurança dos grupos vulneráveis em razão de conflitos militares e bélicos."
+            },
+            {
+                question: "Qual vertente de proteção se concentra em pessoas que fogem de perseguições?",
+                options: [
+                    "Direito dos Refugiados",
+                    "Direitos Humanos",
+                    "Direito Humanitário",
+                    "Direito de Asilo"
+                ],
+                correct: 0,
+                comment: "O Direito dos Refugiados protege contra violações a direitos civis em decorrência de discriminações e limitações às liberdades."
+            },
+            {
+                question: "Qual organismo internacional está associado à vertente do Direito Humanitário?",
+                options: [
+                    "Movimento Internacional da Cruz Vermelha",
+                    "Organização das Nações Unidas",
+                    "Organização dos Estados Americanos",
+                    "Alto Comissariado das Nações Unidas para Refugiados"
+                ],
+                correct: 0,
+                comment: "O Movimento Internacional da Cruz Vermelha está associado à vertente do Direito Humanitário."
+            },
+            {
+                question: "Qual documento está associado ao Direito Humanitário?",
+                options: [
+                    "Direito de Genebra",
+                    "Declaração Universal dos Direitos Humanos",
+                    "Convenção Americana de Direitos Humanos",
+                    "Pacto Internacional de Direitos Civis e Políticos"
+                ],
+                correct: 0,
+                comment: "O Direito de Genebra está associado à vertente do Direito Humanitário."
+            },
+            {
+                question: "Qual é o marco histórico do Direito dos Refugiados?",
+                options: [
+                    "Pós-2ª Guerra Mundial",
+                    "Revolução Francesa",
+                    "Guerra Fria",
+                    "Queda do Muro de Berlim"
+                ],
+                correct: 0,
+                comment: "O marco histórico do Direito dos Refugiados é o pós-2ª Guerra Mundial, quando houve a necessidade de repatriamento das vítimas dos conflitos bélicos."
+            },
+            {
+                question: "Qual é a natureza da proteção internacional de direitos humanos?",
+                options: [
+                    "O Estado assume obrigação perante a comunidade internacional",
+                    "O Estado assume direitos e obrigações recíprocos com outros Estados",
+                    "A proteção é apenas simbólica",
+                    "A proteção substitui a soberania estatal"
+                ],
+                correct: 0,
+                comment: "O Estado, ao firmar um tratado internacional, assume a obrigação perante a comunidade internacional e perante os indivíduos desse Estado de respeitar os direitos humanos."
+            },
+            {
+                question: "Qual é o dever primário na proteção dos direitos humanos?",
+                options: [
+                    "Dever do Estado de garantir proteção contra violações em seu território",
+                    "Dever dos organismos internacionais de intervir diretamente",
+                    "Dever dos cidadãos de buscar proteção internacional",
+                    "Dever das ONGs de substituir o Estado"
+                ],
+                correct: 0,
+                comment: "O dever primário é do Estado garantir a proteção contra violações a direitos humanos perpetrados dentro do seu território."
+            },
+            {
+                question: "Quando surge o dever secundário na proteção dos direitos humanos?",
+                options: [
+                    "Da comunidade internacional quando o Estado não cumpre seu dever primário",
+                    "Dos cidadãos quando o Estado viola seus direitos",
+                    "Das ONGs quando o Estado não tem capacidade",
+                    "Dos organismos regionais quando o Estado solicita"
+                ],
+                correct: 0,
+                comment: "O dever secundário surge da comunidade internacional quando o Estado não cumpre seu dever primário de proteção."
+            },
+            {
+                question: "Quais são os dois tipos de mecanismos de implementação dos direitos humanos?",
+                options: [
+                    "Mecanismos Convencionais e Não Convencionais",
+                    "Mecanismos Preventivos e Reparatórios",
+                    "Mecanismos Judiciais e Extrajudiciais",
+                    "Mecanismos Nacionais e Internacionais"
+                ],
+                correct: 0,
+                comment: "Os dois tipos de mecanismos de implementação são: Mecanismos Convencionais (previstos em tratados) e Mecanismos Não Convencionais (não previstos em tratados)."
+            },
+            {
+                question: "Qual é um exemplo de mecanismo convencional de proteção?",
+                options: [
+                    "Comitê de Direitos Humanos da ONU",
+                    "Conselho de Direitos Humanos da ONU",
+                    "Relatores Especiais da ONU",
+                    "Revisão Periódica Universal"
+                ],
+                correct: 0,
+                comment: "O Comitê de Direitos Humanos da ONU é um exemplo de mecanismo convencional, previsto no Pacto Internacional de Direitos Civis e Políticos."
+            },
+            {
+                question: "Qual é um exemplo de mecanismo não convencional de proteção?",
+                options: [
+                    "Conselho de Direitos Humanos da ONU",
+                    "Comitê de Direitos Humanos da ONU",
+                    "Comitê para Eliminação da Discriminação Racial",
+                    "Comitê contra a Tortura"
+                ],
+                correct: 0,
+                comment: "O Conselho de Direitos Humanos da ONU é um exemplo de mecanismo não convencional, criado pela Assembleia Geral da ONU."
+            },
+            {
+                question: "Qual é o principal órgão da ONU para proteção dos direitos humanos?",
+                options: [
+                    "Conselho de Direitos Humanos",
+                    "Assembleia Geral",
+                    "Corte Internacional de Justiça",
+                    "Secretariado"
+                ],
+                correct: 0,
+                comment: "O Conselho de Direitos Humanos é o principal órgão da ONU para proteção dos direitos humanos."
+            },
+            {
+                question: "Quantos membros compõem o Conselho de Direitos Humanos da ONU?",
+                options: [
+                    "47",
+                    "15",
+                    "193",
+                    "27"
+                ],
+                correct: 0,
+                comment: "O Conselho de Direitos Humanos da ONU é composto por 47 Estados-membros."
+            },
+            {
+                question: "Qual é a principal função do Conselho de Direitos Humanos da ONU?",
+                options: [
+                    "Promover o respeito universal pela proteção de todos os direitos humanos",
+                    "Julgar casos de violações de direitos humanos",
+                    "Elaborar tratados internacionais",
+                    "Fiscalizar o cumprimento de tratados"
+                ],
+                correct: 0,
+                comment: "A principal função do Conselho de Direitos Humanos é promover o respeito universal pela proteção de todos os direitos humanos e liberdades fundamentais."
+            },
+            {
+                question: "Qual é o mecanismo de revisão periódica do Conselho de Direitos Humanos?",
+                options: [
+                    "Revisão Periódica Universal (RPU)",
+                    "Relatores Especiais",
+                    "Procedimentos de Queixa",
+                    "Comitês de Monitoramento"
+                ],
+                correct: 0,
+                comment: "A Revisão Periódica Universal (RPU) é o mecanismo do Conselho de Direitos Humanos que examina a situação dos direitos humanos em todos os Estados-membros da ONU."
+            },
+            {
+                question: "Qual é a frequência da Revisão Periódica Universal?",
+                options: [
+                    "A cada 4,5 anos",
+                    "Anualmente",
+                    "A cada 2 anos",
+                    "A cada 10 anos"
+                ],
+                correct: 0,
+                comment: "A Revisão Periódica Universal ocorre a cada 4,5 anos para cada Estado-membro da ONU."
+            },
+            {
+                question: "Qual é o principal tratado internacional de direitos humanos?",
+                options: [
+                    "Declaração Universal dos Direitos Humanos",
+                    "Pacto Internacional de Direitos Civis e Políticos",
+                    "Pacto Internacional de Direitos Econômicos, Sociais e Culturais",
+                    "Convenção Americana de Direitos Humanos"
+                ],
+                correct: 0,
+                comment: "A Declaração Universal dos Direitos Humanos (1948) é considerada o principal tratado internacional de direitos humanos."
+            },
+            {
+                question: "Qual é o documento que complementa a Declaração Universal dos Direitos Humanos?",
+                options: [
+                    "Pactos Internacionais de 1966",
+                    "Carta das Nações Unidas",
+                    "Declaração de Viena",
+                    "Convenção de Genebra"
+                ],
+                correct: 0,
+                comment: "Os Pactos Internacionais de 1966 (Direitos Civis e Políticos e Direitos Econômicos, Sociais e Culturais) complementam a Declaração Universal."
+            },
+            {
+                question: "Qual é a diferença entre direitos civis e políticos e direitos econômicos, sociais e culturais?",
+                options: [
+                    "Os primeiros exigem abstenção estatal, os segundos exigem ação estatal",
+                    "Os primeiros são coletivos, os segundos são individuais",
+                    "Os primeiros são universais, os segundos são relativos",
+                    "Os primeiros são programáticos, os segundos são imediatos"
+                ],
+                correct: 0,
+                comment: "Os direitos civis e políticos exigem principalmente abstenção estatal, enquanto os direitos econômicos, sociais e culturais exigem ação estatal para sua realização."
+            },
+            {
+                question: "Qual é o princípio que estabelece que os direitos humanos são aplicáveis a todas as pessoas?",
+                options: [
+                    "Universalidade",
+                    "Indivisibilidade",
+                    "Interdependência",
+                    "Irrenunciabilidade"
+                ],
+                correct: 0,
+                comment: "O princípio da universalidade estabelece que os direitos humanos são aplicáveis a todas as pessoas, independentemente de sua nacionalidade, sexo, origem étnica, religião, etc."
+            },
+            {
+                question: "Qual é o princípio que estabelece que os direitos humanos não podem ser divididos?",
+                options: [
+                    "Indivisibilidade",
+                    "Universalidade",
+                    "Interdependência",
+                    "Inalienabilidade"
+                ],
+                correct: 0,
+                comment: "O princípio da indivisibilidade estabelece que os direitos humanos não podem ser divididos, sendo todos igualmente importantes."
+            },
+            {
+                question: "Qual é o princípio que estabelece que os direitos humanos estão interligados?",
+                options: [
+                    "Interdependência",
+                    "Universalidade",
+                    "Indivisibilidade",
+                    "Irretroatividade"
+                ],
+                correct: 0,
+                comment: "O princípio da interdependência estabelece que os direitos humanos estão interligados e se reforçam mutuamente."
+            },
+            {
+                question: "Qual é o principal sistema regional de proteção dos direitos humanos nas Américas?",
+                options: [
+                    "Sistema Interamericano",
+                    "Sistema Europeu",
+                    "Sistema Africano",
+                    "Sistema Árabe"
+                ],
+                correct: 0,
+                comment: "O Sistema Interamericano é o principal sistema regional de proteção dos direitos humanos nas Américas."
+            },
+            {
+                question: "Qual é o principal órgão do Sistema Interamericano de Direitos Humanos?",
+                options: [
+                    "Corte Interamericana de Direitos Humanos",
+                    "Comissão Interamericana de Direitos Humanos",
+                    "Organização dos Estados Americanos",
+                    "Parlamento Latino-Americano"
+                ],
+                correct: 0,
+                comment: "A Corte Interamericana de Direitos Humanos é o principal órgão do Sistema Interamericano."
+            },
+            {
+                question: "Qual é a função da Comissão Interamericana de Direitos Humanos?",
+                options: [
+                    "Receber e analisar petições individuais",
+                    "Julgar casos de violações de direitos humanos",
+                    "Elaborar tratados interamericanos",
+                    "Fiscalizar o cumprimento de sentenças"
+                ],
+                correct: 0,
+                comment: "A Comissão Interamericana de Direitos Humanos tem como função receber e analisar petições individuais sobre violações de direitos humanos."
+            },
+            {
+                question: "Qual é a função da Corte Interamericana de Direitos Humanos?",
+                options: [
+                    "Julgar casos de violações de direitos humanos",
+                    "Receber petições individuais",
+                    "Elaborar relatórios sobre a situação dos direitos humanos",
+                    "Monitorar o cumprimento de recomendações"
+                ],
+                correct: 0,
+                comment: "A Corte Interamericana de Direitos Humanos tem como função julgar casos de violações de direitos humanos."
+            },
+            {
+                question: "Qual é o principal tratado do Sistema Interamericano de Direitos Humanos?",
+                options: [
+                    "Convenção Americana de Direitos Humanos",
+                    "Declaração Americana dos Direitos e Deveres do Homem",
+                    "Protocolo de San Salvador",
+                    "Convenção Interamericana para Prevenir e Punir a Tortura"
+                ],
+                correct: 0,
+                comment: "A Convenção Americana de Direitos Humanos (Pacto de San José da Costa Rica) é o principal tratado do Sistema Interamericano."
+            },
+            {
+                question: "Qual é o principal sistema regional de proteção dos direitos humanos na Europa?",
+                options: [
+                    "Sistema Europeu",
+                    "Sistema Interamericano",
+                    "Sistema Africano",
+                    "Sistema Árabe"
+                ],
+                correct: 0,
+                comment: "O Sistema Europeu é o principal sistema regional de proteção dos direitos humanos na Europa."
+            },
+            {
+                question: "Qual é o principal tratado do Sistema Europeu de Direitos Humanos?",
+                options: [
+                    "Convenção Europeia de Direitos Humanos",
+                    "Carta Social Europeia",
+                    "Tratado de Lisboa",
+                    "Convenção de Roma"
+                ],
+                correct: 0,
+                comment: "A Convenção Europeia de Direitos Humanos é o principal tratado do Sistema Europeu."
+            },
+            {
+                question: "Qual é o principal órgão do Sistema Europeu de Direitos Humanos?",
+                options: [
+                    "Corte Europeia de Direitos Humanos",
+                    "Comissão Europeia",
+                    "Parlamento Europeu",
+                    "Conselho da Europa"
+                ],
+                correct: 0,
+                comment: "A Corte Europeia de Direitos Humanos é o principal órgão do Sistema Europeu."
+            }
+        ];
+
+        // Função para inicializar o quiz
+        function initQuiz() {
+            const quizContainer = document.getElementById('quiz-container');
+            const finishBtn = document.getElementById('finish-btn');
+            const resultSection = document.getElementById('result-section');
+            const scoreElement = document.getElementById('score');
+            const resultMessage = document.getElementById('result-message');
+            
+            // Criar elementos para cada questão
+            questions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question-container';
+                questionDiv.id = `question-${index}`;
+                
+                const questionNumber = document.createElement('div');
+                questionNumber.className = 'question-number';
+                questionNumber.textContent = `Questão ${index + 1}`;
+                
+                const questionText = document.createElement('div');
+                questionText.className = 'question-text';
+                questionText.textContent = q.question;
+                
+                const optionsContainer = document.createElement('div');
+                optionsContainer.className = 'options-container';
+                
+                q.options.forEach((option, optionIndex) => {
+                    const optionDiv = document.createElement('div');
+                    optionDiv.className = 'option';
+                    
+                    const input = document.createElement('input');
+                    input.type = 'radio';
+                    input.name = `question-${index}`;
+                    input.value = optionIndex;
+                    input.id = `question-${index}-option-${optionIndex}`;
+                    
+                    const label = document.createElement('label');
+                    label.htmlFor = `question-${index}-option-${optionIndex}`;
+                    label.textContent = option;
+                    
+                    optionDiv.appendChild(input);
+                    optionDiv.appendChild(label);
+                    
+                    // Adicionar evento para verificar resposta
+                    input.addEventListener('change', () => {
+                        checkAnswer(index, optionIndex);
+                    });
+                    
+                    optionsContainer.appendChild(optionDiv);
+                });
+                
+                const feedback = document.createElement('div');
+                feedback.className = 'feedback';
+                feedback.id = `feedback-${index}`;
+                
+                questionDiv.appendChild(questionNumber);
+                questionDiv.appendChild(questionText);
+                questionDiv.appendChild(optionsContainer);
+                questionDiv.appendChild(feedback);
+                
+                quizContainer.appendChild(questionDiv);
+            });
+            
+            // Adicionar evento ao botão finalizar
+            finishBtn.addEventListener('click', () => {
+                calculateScore();
+                resultSection.style.display = 'block';
+                finishBtn.style.display = 'none';
+                
+                // Rolar para a seção de resultados
+                resultSection.scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+        
+        // Função para verificar resposta
+        function checkAnswer(questionIndex, selectedOption) {
+            const question = questions[questionIndex];
+            const feedback = document.getElementById(`feedback-${questionIndex}`);
+            
+            if (selectedOption === question.correct) {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = `<strong>Correto!</strong> ${question.comment}`;
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = `<strong>Incorreto!</strong> ${question.comment}`;
+            }
+            
+            feedback.style.display = 'block';
+        }
+        
+        // Função para calcular a pontuação
+        function calculateScore() {
+            let correctAnswers = 0;
+            
+            questions.forEach((q, index) => {
+                const selectedOption = document.querySelector(`input[name="question-${index}"]:checked`);
+                
+                if (selectedOption && parseInt(selectedOption.value) === q.correct) {
+                    correctAnswers++;
+                }
+            });
+            
+            const score = (correctAnswers / questions.length) * 100;
+            scoreElement.textContent = `${score.toFixed(1)}%`;
+            
+            // Mensagem personalizada baseada na pontuação
+            if (score >= 90) {
+                resultMessage.textContent = "Excelente! Você demonstrou domínio completo do conteúdo de Direitos Humanos.";
+            } else if (score >= 70) {
+                resultMessage.textContent = "Bom trabalho! Você tem um bom conhecimento sobre Direitos Humanos, mas pode melhorar em alguns aspectos.";
+            } else if (score >= 50) {
+                resultMessage.textContent = "Resultado regular. Recomenda-se revisar os conteúdos para fortalecer seu conhecimento sobre Direitos Humanos.";
+            } else {
+                resultMessage.textContent = "Resultado abaixo do esperado. É importante estudar mais os conteúdos de Direitos Humanos para concursos públicos.";
+            }
+        }
+        
+        // Inicializar o quiz quando a página carregar
+        window.addEventListener('DOMContentLoaded', initQuiz);
+    </script>
+</body>
+</html>
